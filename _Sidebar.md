@@ -20,6 +20,9 @@
 * [_skins.yml_](https://github.com/Drawethree/X-Prison-Armors/wiki/skins.yml)
 * [_gui.yml_](https://github.com/Drawethree/X-Prison-Armors/wiki/gui.yml)
 * [_messages.yml_](https://github.com/Drawethree/X-Prison-Armors/wiki/messages.yml)
+### Get it
+* [Buy on BuiltByBit](https://builtbybit.com/resources/x-armors-armor-progression-system.84696/)
+* [Prison Store](https://builtbybit.com/store/prison-store.392/)
 ### X-Prison
 * [X-Prison Wiki](https://github.com/Drawethree/X-Prison/wiki)
 * [Events Addon](https://github.com/Drawethree/X-Prison/wiki/Events)
