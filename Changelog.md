@@ -2,6 +2,15 @@
 
 ---
 
+## 2.0.1 - raw blocks only
+
+- **Armor XP now counts only the blocks a player breaks with their own pickaxe swings.** Blocks broken by
+  area enchants (Explosive, Laser, Drill, packet-mine enchants ...) and by bombs no longer earn armor XP.
+  New `armors.yml` key `xp.source` - `MANUAL` (default) or `ALL` to restore the 2.0.0 behaviour where every
+  block X-Prison counts feeds the armor.
+- Both setup bundles ship `xp.source: MANUAL`; the OP Prison bundle returns to `xp.per-block: 1.0` because
+  manual swings no longer need to compensate for area-enchant volumes.
+
 ## 2.0.0 - armor progression
 
 XPrisonArmors is no longer a permission-granted multiplier. Every player now wears **one armor set
@@ -11,7 +20,7 @@ that levels as a whole**, from **Common** to **Insanity**, by mining.
   level (`xp.base` / `xp.growth` or an explicit list), boosts per level for every currency, pickaxe XP
   and enchant proc chance. Pre-tuned: a fully upgraded Insanity set takes ~5,000,000 blocks and boosts
   everything by 3x; boosts grow with every single level.
-- **Armor XP** comes from raw blocks (manual, enchant and bomb blocks - everything X-Prison counts),
+- **Armor XP** comes from raw blocks (in 2.0.0: manual, enchant and bomb blocks - see 2.0.1),
   banked in memory and written to the items every 5 s - zero item writes on the mining hot path.
 - **Set behaviour**: the four pieces share one progression; maxing a tier converts the whole set in
   place to the next tier's look. Pieces are **soulbound and locked into the armor slots** by default

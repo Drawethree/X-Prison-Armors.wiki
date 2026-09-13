@@ -3,8 +3,8 @@
 #  XPrisonArmors 2.0 - armor progression
 #
 #  Every player wears ONE set that levels as a whole. The set starts on the first tier
-#  below, gains armor XP for every raw block the player breaks (X-Prison counts them,
-#  enchant and bomb blocks included) and, once the last level of a tier is reached,
+#  below, gains armor XP for every block the player breaks with their own pickaxe
+#  (see `xp.source`) and, once the last level of a tier is reached,
 #  converts in place to level 1 of the next tier. The last tier's last level is the cap.
 #
 #  Tiers and levels are unlimited - add, remove or reorder the `tiers` entries freely.
@@ -12,6 +12,11 @@
 # ------------------------------------------------------------------------------------
 
 xp:
+  # Which block breaks earn armor XP.
+  #   MANUAL - only blocks the player breaks with their own pickaxe swings.
+  #            Blocks broken by area enchants, bombs and other automated breaks earn nothing.
+  #   ALL    - every block X-Prison counts, including area enchants and bombs.
+  source: MANUAL
   # Armor XP per raw block. Decimals are fine (0.5 = one XP every two blocks).
   per-block: 1.0
   # XP is only earned while all four pieces of the set are worn.

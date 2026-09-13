@@ -9,7 +9,7 @@ The ladder, armor XP and boosts all live in `armors.yml`. This page explains the
 - A player owns **one set**. Its state — `tier`, `level`, `xp`, `skin` and a `set id` — is stored in the persistent data of all four pieces and always written to all four together.
 - **Tiers** are ordered by their position in `armors.yml`. Each tier has `levels`, an XP cost per level, boosts per level and a look.
 - **Armor XP** fills the current level. When it reaches the level's cost the set levels up and the remainder carries over. When the last level of a tier is completed the set moves to level 1 of the next tier and all four pieces are re-rendered with the new tier's look. The last level of the last tier is the cap.
-- One XP gain can cross several levels — or tiers — at once (a bomb, an area enchant). Every crossing is applied, and one feedback effect plays.
+- One XP gain can cross several levels — or tiers — at once (`/armorsadmin addxp`, the `ALL` source). Every crossing is applied, and one feedback effect plays.
 
 ---
 
@@ -17,6 +17,7 @@ The ladder, armor XP and boosts all live in `armors.yml`. This page explains the
 
 ```yaml
 xp:
+  source: MANUAL             # MANUAL = only the player's own pickaxe swings; ALL = every block X-Prison counts
   per-block: 1.0             # armor XP per raw block; decimals allowed (0.5 = one XP every two blocks)
   require-full-set: true     # XP only while all four pieces are worn
   flush-interval-ticks: 100  # banked XP is written to the items every 5 s
@@ -30,7 +31,14 @@ xp:
     empty: "<dark_gray>|"
 ```
 
-**What counts as a raw block:** every block X-Prison credits to the player's blocks-broken statistic — manual pickaxe breaks, area-enchant blocks (aggregate or per block), bombs, custom ItemsAdder/Nexo/Oraxen blocks and virtual packet-mine blocks. Block Booster's doubling is *not* counted (armor XP reads the raw number). The AutoMiner does not fire a block event and earns no armor XP.
+**What counts as a raw block** depends on `xp.source`:
+
+| `xp.source` | Counts | Does not count |
+|---|---|---|
+| `MANUAL` (default) | Every block the player breaks with **their own pickaxe swing** — normal blocks, custom ItemsAdder/Nexo/Oraxen blocks and virtual packet-mine blocks, inside the worlds X-Prison is enabled in | Blocks broken by area enchants (Explosive, Laser, Drill, Cluster Bomb, packet-mine enchants …), bombs, the AutoMiner |
+| `ALL` | Everything X-Prison credits to the player's blocks-broken statistic — manual swings, area-enchant blocks (aggregate or per block), bombs | The AutoMiner (it fires no block event); Block Booster's doubling (armor XP reads the raw number) |
+
+`MANUAL` rewards time spent mining rather than enchant levels: a maxed pickaxe and a fresh one earn the same armor XP per swing, so the ladder stays meaningful on an OP server. Switch to `ALL` if you want the armor to level at the pace of the whole enchant kit.
 
 **Multipliers on top of `per-block`:** the worn skin's `xp-multiplier`, then anything listening to X-Prison's `PlayerProgressionXpGainEvent` — the Events addon's Armor Training event doubles it.
 
@@ -69,7 +77,7 @@ The plugin download ships `tools/ladder.py`, which prints this table for any `ar
 
 ### Tuning to your economy
 
-- **Speed** — change `xp.per-block`. It scales every tier at once. The OP Prison setup bundle uses `0.1` because area enchants break blocks by the million; a casual server stays at `1.0`.
+- **Speed** — change `xp.per-block`. It scales every tier at once. Both setup bundles ship `1.0` with `xp.source: MANUAL`; if you switch to `ALL` on an OP server, lower `per-block` (for example `0.1`) because area enchants break blocks by the million.
 - **Shape** — change `base` per tier (how big the jumps between tiers are) and `growth` (how much the last level of a tier costs compared to its first).
 - **Length** — change `levels`, or add tiers. Nothing else needs touching; boosts interpolate over whatever number of levels a tier has.
 

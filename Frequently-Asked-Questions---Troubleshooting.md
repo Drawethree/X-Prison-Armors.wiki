@@ -32,7 +32,7 @@ On the armor items themselves — tier, level, XP and skin live in each piece's 
 
 **Q: Players are not earning armor XP.**
 
-In order: they must wear **all four pieces** of one set (`xp.require-full-set`); the pieces must belong to the **same set** (`/armorsadmin info` says `worn 4/4`, a mixed set shows the `mixed-set` message in `/armors`); the set must not be **maxed**; the block must be in a world X-Prison is enabled in (`disabled-worlds` in X-Prison's `config.yml`); and the break must be one X-Prison counts — the AutoMiner fires no block event and earns no armor XP.
+In order: they must wear **all four pieces** of one set (`xp.require-full-set`); the pieces must belong to the **same set** (`/armorsadmin info` says `worn 4/4`, a mixed set shows the `mixed-set` message in `/armors`); the set must not be **maxed**; the block must be in a world X-Prison is enabled in (`disabled-worlds` in X-Prison's `config.yml`); and the break must be a **manual pickaxe swing** with a pickaxe X-Prison supports (`xp.source: MANUAL`, the default) — blocks broken by area enchants, bombs and the AutoMiner earn nothing. Set `xp.source: ALL` to count area-enchant and bomb blocks as well.
 
 ---
 
@@ -44,7 +44,7 @@ By design. XP is banked in memory and written to the items every `xp.flush-inter
 
 **Q: How do I make the ladder faster / slower?**
 
-`armors.yml` → `xp.per-block`. `1.0` = ~5,000,000 blocks to max with the bundled ladder; `0.1` = ~50,000,000. Everything else in the ladder scales with it. Per-tier `base` / `growth` change the shape; see [Armor Progression](https://github.com/Drawethree/X-Prison-Armors/wiki/Armor-Progression).
+`armors.yml` → `xp.per-block`. `1.0` = ~5,000,000 manual blocks to max with the bundled ladder; `0.1` = ~50,000,000. Everything else in the ladder scales with it. `xp.source: ALL` makes area enchants and bombs count too, which is a far bigger speed-up than any `per-block` value on an OP server. Per-tier `base` / `growth` change the shape; see [Armor Progression](https://github.com/Drawethree/X-Prison-Armors/wiki/Armor-Progression).
 
 ---
 

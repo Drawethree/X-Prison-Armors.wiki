@@ -14,7 +14,7 @@ Every player wears one set. Its **tier, level, XP and skin live on the four piec
 
 ## Armor XP from raw mining
 
-Every block X-Prison counts for the player — pickaxe swings, area enchants, bombs — earns armor XP. XP is banked in memory and written to the pieces every five seconds, on level-up, on inventory changes and on logout, so the block-break hot path never writes an item.
+Every block the player breaks with their own pickaxe swing earns armor XP — area enchants and bombs do not count, so progression rewards real mining time (`xp.source: ALL` counts every block X-Prison credits instead). XP is banked in memory and written to the pieces every five seconds, on level-up, on inventory changes and on logout, so the block-break hot path never writes an item.
 
 - `xp.per-block` (decimals allowed) scales the whole ladder to your economy
 - Optional throttled action-bar progress bar
@@ -49,7 +49,7 @@ Every slot, material, name, lore line and status text is in `gui.yml`.
 
 ## Feedback
 
-Level-up, tier-up and max-level each play their own **message, title, sound, action bar, broadcast and particles** — every part switchable on its own, one effect per gain even when a bomb jumps several levels. Titles and the mining action bar ship disabled.
+Level-up, tier-up and max-level each play their own **message, title, sound, action bar, broadcast and particles** — every part switchable on its own, one effect per gain even when `/armorsadmin addxp` jumps several levels. Titles and the mining action bar ship disabled.
 
 ## Everything is configurable
 

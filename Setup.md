@@ -18,7 +18,7 @@
 
 ## Installation
 
-1. Download `XPrisonArmors-2.0.0.jar` from your purchase platform.
+1. Download `XPrisonArmors-2.0.1.jar` from your purchase platform.
 2. Place it in your server's `/plugins` folder next to `X-Prison.jar` and `helper.jar`.
 3. Restart the server (do not use `/reload`).
 4. The plugin generates its files under `/plugins/XPrisonArmors/`:
@@ -41,7 +41,7 @@
 
 ### 1. Decide how fast the ladder should be
 
-`armors.yml` ships with `xp.per-block: 1.0` and a ladder that needs ~5,000,000 raw blocks for a fully upgraded Insanity set. That is right for a casual prison where players mine by hand. On an OP prison, where area enchants break blocks by the million, lower `per-block` (the OP setup bundle uses `0.1`). Run `tools/ladder.py` from the plugin download, or just check the numbers on the [Armor Progression](https://github.com/Drawethree/X-Prison-Armors/wiki/Armor-Progression) page.
+`armors.yml` ships with `xp.per-block: 1.0` and a ladder that needs ~5,000,000 raw blocks for a fully upgraded Insanity set. Only the player's own pickaxe swings count by default (`xp.source: MANUAL`), so the number holds on casual and OP servers alike. If you switch to `xp.source: ALL` on an OP prison, where area enchants break blocks by the million, lower `per-block` (for example `0.1`). Run `tools/ladder.py` from the plugin download, or just check the numbers on the [Armor Progression](https://github.com/Drawethree/X-Prison-Armors/wiki/Armor-Progression) page.
 
 ### 2. Point the boosts at your currencies
 
