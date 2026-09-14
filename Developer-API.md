@@ -1,6 +1,6 @@
 # Developer API
 
-Add `XPrisonArmors-2.0.0.jar` to your compile classpath (`provided` scope) and `XPrisonArmors` to your `depend` / `softdepend`. Everything public lives under `dev.drawethree.xprisonarmors.api` and `dev.drawethree.xprisonarmors.model`.
+Add `XPrisonArmors-2.1.0.jar` to your compile classpath (`provided` scope) and `XPrisonArmors` to your `depend` / `softdepend`. Everything public lives under `dev.drawethree.xprisonarmors.api` and `dev.drawethree.xprisonarmors.model`.
 
 ---
 
@@ -46,7 +46,7 @@ Package `dev.drawethree.xprisonarmors.api.events`.
 
 ## Boosting or blocking armor XP from another plugin
 
-Every XP gain fires X-Prison's **`dev.drawethree.xprison.api.shared.events.PlayerProgressionXpGainEvent`** (X-PrisonAPI 1.10, core 2026.3.8.7+) with the progression key `xprisonarmors:armor`. Listen to it to scale or cancel armor XP without depending on XPrisonArmors at all — this is how the Events addon's Armor Training works.
+With X-Prison installed, every XP gain fires the core's **`dev.drawethree.xprison.api.shared.events.PlayerProgressionXpGainEvent`** (X-PrisonAPI 1.10, core 2026.3.8.7+) with the progression key `xprisonarmors:armor`. Standalone (no X-Prison, since 2.1.0) the event does not exist, so nothing fires. Listen to it to scale or cancel armor XP without depending on XPrisonArmors at all — this is how the Events addon's Armor Training works.
 
 ```java
 @EventHandler

@@ -8,7 +8,7 @@
 |-------------|-------|
 | **Java 17+** | Required |
 | **Paper or Spigot** | 1.14 – latest. All text is MiniMessage; Paper renders it natively, Spigot downsamples to classic colour codes |
-| **X-Prison 2026.3.8.7+** | Required — armor XP, boosts and text rendering all go through the core |
+| **X-Prison 2026.3.8.7+** | Optional since 2.1.0 — with it installed, armor XP follows X-Prison's block events and the boosts apply to its currencies, pickaxe XP and enchants. Without it the plugin runs **standalone**: armor XP comes from every block broken with a pickaxe, and the boosts are computed, shown and exposed through the API and placeholders, but nothing applies them |
 | **helper library** | Required — download from the [lucko CI server](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar) |
 | **PlaceholderAPI** | Optional — enables the `%xprisonarmors_*%` placeholders |
 | **NBTAPI** | Optional — only needed to convert armor items from XPrisonArmors 1.x (it was a hard dependency of 1.x, so upgraded servers already have it) |
@@ -18,8 +18,8 @@
 
 ## Installation
 
-1. Download `XPrisonArmors-2.0.1.jar` from your purchase platform.
-2. Place it in your server's `/plugins` folder next to `X-Prison.jar` and `helper.jar`.
+1. Download `XPrisonArmors-2.1.0.jar` from your purchase platform.
+2. Place it in your server's `/plugins` folder next to `helper.jar` (and `X-Prison.jar`, if you run it).
 3. Restart the server (do not use `/reload`).
 4. The plugin generates its files under `/plugins/XPrisonArmors/`:
 

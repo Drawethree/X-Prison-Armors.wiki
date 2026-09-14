@@ -2,6 +2,24 @@
 
 ---
 
+## 2.1.0 - X-Prison is optional
+
+- **X-Prison is now a soft dependency.** The plugin enables with helper alone. With X-Prison installed
+  nothing changes: boosts are applied through its currency, pickaxe-XP and enchant events, its
+  `disabled-worlds` are honoured, area enchants and bombs stay out of armor XP, and `gui.yml` item ids
+  still resolve through it (ItemsAdder / Nexo / Oraxen). Without it the plugin runs standalone: armor XP
+  comes from every block a player breaks with a pickaxe, and the boosts are computed, shown in the lore
+  and exposed through `XPrisonArmorsAPI` and the placeholders, but nothing applies them.
+- `xp.source: ALL` needs X-Prison's block events; standalone it counts pickaxe swings and says so on startup.
+- An X-Prison older than 2026.3.8.7, or one that failed to enable, is reported on startup and the plugin
+  runs standalone instead of failing to load.
+- Text is rendered by the plugin itself: MiniMessage through Adventure on Paper, downsampled to legacy
+  colour codes on Spigot. Action bars on Paper no longer inherit a stray `<bold>` after a gradient
+  (Adventure's legacy serializer bug) - they go through the same downsampler Spigot uses.
+- Startup log now states the text renderer and the X-Prison mode.
+
+---
+
 ## 2.0.1 - raw blocks only
 
 - **Armor XP now counts only the blocks a player breaks with their own pickaxe swings.** Blocks broken by

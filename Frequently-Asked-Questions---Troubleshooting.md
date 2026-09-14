@@ -14,7 +14,7 @@ Paper and Spigot from **1.14 to the latest release**, Java 17+. All text is Mini
 
 | Dependency | Required | Where |
 |---|---|---|
-| X-Prison 2026.3.8.7+ | Yes | your purchase platform |
+| X-Prison 2026.3.8.7+ | Optional (since 2.1.0) | your purchase platform — without it the plugin runs standalone and the boosts are shown but not applied |
 | helper | Yes | [lucko CI](https://ci.lucko.me/job/helper/lastSuccessfulBuild/artifact/helper/target/helper.jar) |
 | PlaceholderAPI | Optional | placeholders |
 | NBTAPI | Optional | only to convert 1.x armor items |

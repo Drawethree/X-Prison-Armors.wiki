@@ -3,7 +3,7 @@
 
 X-Prison Armors gives every player **one armor set that levels up by mining**. The set starts as a grey leather **Common** set, earns armor XP for every raw block the player breaks, and climbs through a configurable ladder of tiers — leather, chainmail, iron, gold, diamond, netherite — up to **Insanity**. Every level grows its boosts to money, tokens, gems, pickaxe XP and enchant proc chance; finishing a tier transforms the four pieces in place into the next tier's armor. Permission-based **skins** change how a set looks and speed up its progression.
 
-It is a standalone plugin built on top of [X-Prison](https://github.com/Drawethree/X-Prison/wiki) — every boost hooks into X-Prison's public API, and the Events addon's **Armor Training** event doubles armor XP.
+It is a standalone plugin designed for [X-Prison](https://github.com/Drawethree/X-Prison/wiki) — with the core installed every boost hooks into X-Prison's public API and the Events addon's **Armor Training** event doubles armor XP. Since 2.1.0 X-Prison is optional: without it the set still levels from pickaxe mining and the boosts are computed and shown, ready for your own plugins to apply through the [Developer API](https://github.com/Drawethree/X-Prison-Armors/wiki/Developer-API).
 
 ## 💎 Get X-Prison Armors
 
@@ -13,7 +13,9 @@ It is a standalone plugin built on top of [X-Prison](https://github.com/Drawethr
 
 We also offer **a lot more for prison servers** — the core, addons, setups and premium extras — at our [**Prison Store**](https://builtbybit.com/store/prison-store.392/), with **amazing bundle discounts**. Need help or a custom bundle? Open a ticket on [Discord](https://discord.gg/ZeSkmEC6mG).
 
-> **What's New in 2.0.0** — the permission multiplier is now a **progression**: seven bundled tiers × ten levels, ~5,000,000 blocks to a fully upgraded Insanity set that boosts everything 3×; soulbound sets locked into the armor slots; the old permission tiers live on as [Skins](https://github.com/Drawethree/X-Prison-Armors/wiki/Skins); new menus, level-up effects, placeholders and a developer API. [See the Changelog](https://github.com/Drawethree/X-Prison-Armors/wiki/Changelog)
+> **What's New in 2.1.0** — X-Prison is now a **soft dependency**: the plugin enables with helper alone and runs standalone without the core. Text is rendered by the plugin itself on both Paper and Spigot. [See the Changelog](https://github.com/Drawethree/X-Prison-Armors/wiki/Changelog)
+>
+> **2.0.0** — the permission multiplier is now a **progression**: seven bundled tiers × ten levels, ~5,000,000 blocks to a fully upgraded Insanity set that boosts everything 3×; soulbound sets locked into the armor slots; the old permission tiers live on as [Skins](https://github.com/Drawethree/X-Prison-Armors/wiki/Skins); new menus, level-up effects, placeholders and a developer API. [See the Changelog](https://github.com/Drawethree/X-Prison-Armors/wiki/Changelog)
 
 ---
 

@@ -38,6 +38,8 @@ xp:
 | `MANUAL` (default) | Every block the player breaks with **their own pickaxe swing** — normal blocks, custom ItemsAdder/Nexo/Oraxen blocks and virtual packet-mine blocks, inside the worlds X-Prison is enabled in | Blocks broken by area enchants (Explosive, Laser, Drill, Cluster Bomb, packet-mine enchants …), bombs, the AutoMiner |
 | `ALL` | Everything X-Prison credits to the player's blocks-broken statistic — manual swings, area-enchant blocks (aggregate or per block), bombs | The AutoMiner (it fires no block event); Block Booster's doubling (armor XP reads the raw number) |
 
+**Without X-Prison** (standalone, since 2.1.0) there are no X-Prison block events: both modes count every block broken with a pickaxe, in every world, and `ALL` logs a note on startup saying so.
+
 `MANUAL` rewards time spent mining rather than enchant levels: a maxed pickaxe and a fresh one earn the same armor XP per swing, so the ladder stays meaningful on an OP server. Switch to `ALL` if you want the armor to level at the pace of the whole enchant kit.
 
 **Multipliers on top of `per-block`:** the worn skin's `xp-multiplier`, then anything listening to X-Prison's `PlayerProgressionXpGainEvent` — the Events addon's Armor Training event doubles it.
