@@ -2,6 +2,18 @@
 
 ---
 
+## 2.2.0 - Every player's language
+
+- **Armors speak each player's own X-Prison language** (needs X-Prison 2026.3.15.1). German, Spanish,
+  French and Brazilian Portuguese are included for every message, menu, armor piece, tier name, skin
+  name and description, level-up and tier-up alert and the XP action bar. See
+  [Setup](Setup#languages).
+- An armor piece is redrawn in its owner's language; tier-up broadcasts reach every player in their own
+  language; currency names in boost lines follow the reader too.
+- Your own edits always win. Override any line in
+  `plugins/X-Prison/lang/addons/XPrisonArmors/<language>/<file>.yml`.
+- Without X-Prison, or on an older X-Prison, everything stays exactly as written.
+
 ## 2.1.0 - X-Prison is optional
 
 - **X-Prison is now a soft dependency.** The plugin enables with helper alone. With X-Prison installed
