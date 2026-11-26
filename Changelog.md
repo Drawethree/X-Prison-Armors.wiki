@@ -2,6 +2,13 @@
 
 ---
 
+## 2.2.1 - Lost Items
+
+- **Armor pieces that do not fit go to X-Prison's `/lostitems`** (needs X-Prison 2026.3.16.0) instead of
+  being dropped on the ground. Covers `/armors give`, set claims and armor kept on death and handed back
+  on respawn.
+- Without X-Prison, or on an older X-Prison, pieces that do not fit are dropped at the player's feet as before.
+
 ## 2.2.0 - Every player's language
 
 - **Armors speak each player's own X-Prison language** (needs X-Prison 2026.3.15.1). German, Spanish,
